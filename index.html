@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Discover thoughtful finds for school, home, and every day at Morrow & Co."
+    />
+    <title>
+      Morrow &amp; Co. — A little of everything, thoughtfully chosen
+    </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="announcement">Thoughtful finds for every part of your day</div>
+
+    <header class="site-header">
+      <a class="wordmark" href="./index.html">worthly<span>&amp;</span>co.</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="./pages/store.html">Shop</a>
+        <a href="#collections">Collections</a>
+        <a href="#about">Our story</a>
+      </nav>
+      <div class="header-actions">
+        <button class="button text-link" type="button" data-account="Log in">
+          Log in
+        </button>
+        <button
+          class="button button-small button-outline"
+          type="button"
+          data-account="Sign up"
+        >
+          Sign up
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-slides" id="hero-slides"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <p class="eyebrow hero-eyebrow">Making your essentials affordable</p>
+          <h1>Everyday needs<br />made easier to afford</h1>
+          <p class="hero-copy">
+            Discover everyday essentials and lovely finds, carefully selected to
+            bring a little more ease, joy, and comfort to your daily life.
+          </p>
+          <a class="button button-light" href="#shop"
+            >Explore the store <span>→</span></a
+          >
+        </div>
+        <div class="slider-controls">
+          <button class="slider-arrow" id="slide-previous" type="button">
+            ←
+          </button>
+          <div class="slider-dots" id="slider-dots"></div>
+          <button class="slider-arrow" id="slide-next" type="button">→</button>
+        </div>
+        <p class="slide-caption" id="slide-caption"></p>
+      </section>
+
+      <section class="intro section-wrap" id="collections">
+        <div>
+          <p class="eyebrow">More to discover</p>
+          <h2>One store, many good finds.</h2>
+        </div>
+        <p class="intro-copy">
+          Useful, lovely, and made to be part of your everyday. Take a look
+          around.
+        </p>
+      </section>
+
+      <section class="category-grid section-wrap" id="category-grid">
+        <a class="category-card" href="./pages/store.html">
+          <img src="./assets/back-to-school.png" alt="classroom image" />
+          <div class="category-card-copy">
+            <h3>Back to school</h3>
+            <span>Get set for a new term</span>
+          </div>
+        </a>
+
+        <a class="category-card" href="./pages/store.html">
+          <img src="./assets/clothing.png" alt="clothing wear" />
+          <div class="category-card-copy">
+            <h3>Clothing</h3>
+            <span>Casual and formal wear</span>
+          </div>
+        </a>
+
+        <a class="category-card" href="./pages/store.html">
+          <img src="./assets/shoes.png" alt="shoes" />
+          <div class="category-card-copy">
+            <h3>Shoes</h3>
+            <span>Shoes for your comfort</span>
+          </div>
+        </a>
+
+        <a class="category-card" href="./pages/store.html">
+          <img src="./assets/stationeries.jpg" alt="school stationeries" />
+          <div class="category-card-copy">
+            <h3>Stationeries</h3>
+            <span>Just what your child needs</span>
+          </div>
+        </a>
+      </section>
+
+      <section class="products-section" id="shop">
+        <div class="section-wrap">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">A few of our collection</p>
+              <h2>Quality products, chosen for you.</h2>
+            </div>
+            <a class="underlined-link" href="./pages/shop.html"
+              >View all products <span>→</span></a
+            >
+          </div>
+          <div class="product-grid" id="product-grid"></div>
+        </div>
+      </section>
+
+      <section class="story-section section-wrap" id="about">
+        <div>
+          <p class="eyebrow">A little about us</p>
+          <h2>Everyday essentials.<br />Never ordinary.</h2>
+          <p>
+            We bring together the things you need and the things you'll love,
+            all in one welcoming place.
+          </p>
+        </div>
+        <a class="button button-blue" href="#collections"
+          >Find your next favourite</a
+        >
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="wordmark footer-wordmark" href="#home"
+        >worthly<span>&amp;</span>co.</a
+      >
+      <p>Good things for every day.</p>
+      <span>© <span id="year"></span> worthly &amp; Co.</span>
+    </footer>
+
+    <dialog class="account-dialog" id="account-dialog">
+      <button class="dialog-close" id="dialog-close" type="button">
+        Close
+      </button>
+      <p class="eyebrow">worthly &amp; Co.</p>
+      <h2 id="account-heading">Account access</h2>
+      <p>
+        Account access is coming soon. For now, you can browse products and add
+        items to your bag.
+      </p>
+    </dialog>
+  </body>
+</html>

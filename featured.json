@@ -1,0 +1,30 @@
+[
+  {
+    "name": "The everyday notebook set",
+    "category": "Back to School",
+    "price": "1200",
+    "image": "https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=900&q=80",
+    "alt": "A neat collection of notebooks and stationery"
+  },
+  {
+    "name": "Classic canvas sneakers",
+    "category": "Shoes",
+    "price": "15000",
+    "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=900&q=80",
+    "alt": "A pair of classic canvas sneakers"
+  },
+  {
+    "name": "Soft cotton weekend shirt",
+    "category": "Clothing",
+    "price": "2500",
+    "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+    "alt": "A folded white cotton shirt"
+  },
+  {
+    "name": "The lunch hour box",
+    "category": "Everyday finds",
+    "price": "3000",
+    "image": "https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=900&q=80",
+    "alt": "A packed lunch ready for the day"
+  }
+]
