@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Your cart | Worthly &amp; Co.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../style/store.css" />
+    <link rel="stylesheet" href="../style/cart.css" />
+    <script type="module" src="../js/cart-page.js"></script>
+  </head>
+  <body class="store-page">
+    <header class="store-header">
+      <a class="store-wordmark" href="../index.html"
+        >worthly<span>&amp;</span>co.</a
+      >
+      <div class="store-header-actions">
+        <a class="store-home-link" href="store.html">Continue shopping</a>
+        <a class="cart-link" href="cart.html">
+          <i class="fa-solid fa-cart-shopping cart-icon"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="cart-main">
+      <section class="cart-intro">
+        <p class="store-eyebrow">Your order</p>
+        <h1>Shopping cart</h1>
+        <p class="cart-items-count" id="cart-items-count"></p>
+      </section>
+
+      <div class="cart-layout" id="cart-layout">
+        <section class="cart-list" id="cart-list"></section>
+
+        <aside class="cart-summary">
+          <h2>Order summary</h2>
+          <div class="summary-row">
+            <span>Items</span>
+            <span id="summary-items">0</span>
+          </div>
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <span id="summary-subtotal">₦0</span>
+          </div>
+          <div class="summary-row summary-note">
+            <span>Delivery</span>
+            <span>Calculated at checkout</span>
+          </div>
+          <div class="summary-row summary-total">
+            <span>Total</span>
+            <span id="summary-total">₦0</span>
+          </div>
+          <button
+            class="cart-checkout-button"
+            id="checkout-button"
+            type="button"
+          >
+            Continue to checkout
+          </button>
+        </aside>
+      </div>
+
+      <section class="cart-empty" id="cart-empty" hidden>
+        <i class="fa-solid fa-basket-shopping cart-empty-icon"></i>
+        <h2>Your cart is empty</h2>
+        <p>Browse the collection and add what you like.</p>
+        <a class="cart-shop-link" href="store.html">Start shopping</a>
+      </section>
+    </main>
+
+    <footer class="store-footer">
+      <a class="store-wordmark" href="../index.html"
+        >worthly<span>&amp;</span>co.</a
+      >
+      <p>Good things for every day.</p>
+    </footer>
+  </body>
+</html>
