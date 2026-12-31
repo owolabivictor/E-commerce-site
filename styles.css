@@ -28,6 +28,10 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+body.modal-open {
+  overflow: hidden;
+}
+
 a {
   color: inherit;
   text-decoration: none;
@@ -525,8 +529,8 @@ h2 {
   font-size: 30px;
 }
 
-.account-dialog p:last-of-type {
-  margin-bottom: 0;
+.account-dialog .account-intro {
+  margin-bottom: 22px;
   color: var(--muted);
   font-size: 13px;
   line-height: 1.7;
@@ -542,6 +546,95 @@ h2 {
   background: transparent;
   font-size: 11px;
   cursor: pointer;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.account-form[hidden] {
+  display: none;
+}
+
+.account-form label {
+  margin-top: 5px;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.account-form input {
+  width: 100%;
+  padding: 12px 13px;
+  border: 1px solid #cbd8e6;
+  border-radius: 2px;
+  color: var(--ink);
+  background: white;
+  font: inherit;
+  font-size: 13px;
+}
+
+.account-form input:focus {
+  border-color: var(--blue);
+  outline: 2px solid rgb(20 85 164 / 14%);
+}
+
+.account-form input.is-invalid {
+  border-color: #b42318;
+}
+
+.field-error {
+  color: #b42318;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.account-submit {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.account-form .account-forgot {
+  align-self: flex-end;
+  padding: 0;
+  border: 0;
+  color: var(--blue);
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.account-form .account-switch {
+  margin: 7px 0 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+.account-switch button {
+  padding: 0;
+  border: 0;
+  color: var(--blue);
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.account-dialog .account-notice {
+  margin: 0 0 16px;
+  padding: 11px 12px;
+  border-left: 3px solid var(--blue);
+  color: var(--blue-dark);
+  background: var(--soft-blue);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 @media (max-width: 850px) {

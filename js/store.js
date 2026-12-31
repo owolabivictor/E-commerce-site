@@ -1,0 +1,202 @@
+const searchInput = document.querySelector("#store-search");
+const categoryNav = document.querySelector("#category-nav");
+const productGrid = document.querySelector("#product-grid");
+const catalogHeading = document.querySelector("#catalog-heading");
+const catalogEyebrow = document.querySelector("#catalog-eyebrow");
+const productCount = document.querySelector("#product-count");
+const catalogStatus = document.querySelector("#catalog-status");
+const catalogError = document.querySelector("#catalog-error");
+const emptyResults = document.querySelector("#empty-results");
+const bagCountElement = document.querySelector("#bag-count");
+
+const priceFormatter = new Intl.NumberFormat("en-NG", {
+  style: "currency",
+  currency: "NGN",
+});
+
+let products = [];
+let categoryGroups = [];
+let bagCount = 0;
+let activeCategory = "all";
+
+function showCatalogError(message) {
+  catalogError.textContent = message;
+  catalogError.hidden = false;
+  catalogStatus.textContent = "";
+}
+
+function isInvalidProduct(product) {
+  return (
+    !product ||
+    typeof product.name !== "string" ||
+    typeof product.category !== "string" ||
+    !product.category.trim() ||
+    !Number.isFinite(Number(product.price)) ||
+    !Number.isInteger(product.quantity) ||
+    product.quantity <= 0 ||
+    product.quantity === 0 ||
+    typeof product.image !== "string" ||
+    typeof product.alt !== "string"
+  );
+}
+
+function groupProductsByCategory() {
+  const groups = new Map();
+
+  products.forEach((product) => {
+    const categoryName = product.category.trim();
+    const categoryKey = categoryName.toLocaleLowerCase();
+
+    if (!groups.has(categoryKey)) {
+      groups.set(categoryKey, {
+        name: categoryName,
+        products: [],
+      });
+    } else {
+      product.category = groups.get(categoryKey).name;
+    }
+
+    groups.get(categoryKey).products.push(product);
+  });
+
+  categoryGroups = [...groups.values()];
+}
+
+function buildCategoryNavigation() {
+  const options = [
+    { name: "All", key: "all" },
+    ...categoryGroups.map((group) => ({
+      name: group.name,
+      key: group.name.toLocaleLowerCase(),
+    })),
+  ];
+
+  categoryNav.replaceChildren(
+    ...options.map((option) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = option.name;
+      button.classList.toggle("is-active", option.key === activeCategory);
+      button.addEventListener("click", () => {
+        activeCategory = option.key;
+        categoryNav.querySelectorAll("button").forEach((categoryButton) => {
+          categoryButton.classList.toggle(
+            "is-active",
+            categoryButton === button,
+          );
+        });
+        renderCatalog();
+      });
+      return button;
+    }),
+  );
+}
+
+function createProductCard(product) {
+  const card = document.createElement("article");
+  card.className = "store-product-card";
+
+  const image = document.createElement("img");
+  image.className = "store-product-image";
+  image.src = product.image;
+  image.alt = product.alt;
+  image.loading = "lazy";
+
+  const details = document.createElement("div");
+  details.className = "store-product-details";
+
+  const category = document.createElement("p");
+  category.className = "store-product-category";
+  category.textContent = product.category;
+
+  const name = document.createElement("h3");
+  name.className = "store-product-name";
+  name.textContent = product.name;
+
+  const bottom = document.createElement("div");
+  bottom.className = "store-product-bottom";
+
+  const price = document.createElement("p");
+  price.className = "store-product-price";
+  price.textContent = priceFormatter.format(Number(product.price));
+
+  const addButton = document.createElement("button");
+  addButton.className = "store-add-button";
+  addButton.type = "button";
+  addButton.textContent = "Add to Cart";
+  addButton.addEventListener("click", () => {
+    bagCount += 1;
+    bagCountElement.textContent = bagCount;
+    addButton.textContent = "Added";
+    addButton.classList.add("is-added");
+    window.setTimeout(() => {
+      addButton.textContent = "Add to Cart";
+      addButton.classList.remove("is-added");
+    }, 1200);
+  });
+
+  bottom.append(price, addButton);
+  details.append(category, name, bottom);
+  card.append(image, details);
+  return card;
+}
+
+function matchesSearch(product, searchTerm) {
+  const searchableText = [product.name, product.category, product.alt]
+    .join(" ")
+    .toLocaleLowerCase();
+
+  return searchableText.includes(searchTerm);
+}
+
+function renderCatalog() {
+  const searchTerm = searchInput.value.trim().toLocaleLowerCase();
+  const selectedGroup = categoryGroups.find(
+    (group) => group.name.toLocaleLowerCase() === activeCategory,
+  );
+  const activeProducts = selectedGroup ? selectedGroup.products : products;
+  const filteredProducts = activeProducts.filter((product) =>
+    matchesSearch(product, searchTerm),
+  );
+
+  productGrid.replaceChildren(
+    ...filteredProducts.map((product) => createProductCard(product)),
+  );
+  catalogHeading.textContent = selectedGroup ? selectedGroup.name : "All";
+  catalogEyebrow.textContent = selectedGroup
+    ? "Shop by category"
+    : "The complete collection";
+  productCount.textContent = `${filteredProducts.length} products`;
+  emptyResults.hidden = filteredProducts.length > 0;
+  catalogStatus.textContent = `Showing ${filteredProducts.length} of ${activeProducts.length} products in ${selectedGroup ? selectedGroup.name : "All"}`;
+}
+
+async function loadProducts() {
+  try {
+    const response = await fetch("../featured.json");
+    if (!response.ok) {
+      throw new Error(`Product request failed with status ${response.status}.`);
+    }
+
+    const data = await response.json();
+    if (!Array.isArray(data)) {
+      throw new Error("The featured products file must contain a list.");
+    }
+
+    products = data.filter((product) => {
+      const invalid = isInvalidProduct(product);
+      return invalid ? null : product;
+    });
+    groupProductsByCategory();
+    buildCategoryNavigation();
+    renderCatalog();
+  } catch (error) {
+    console.error(error);
+    showCatalogError(
+      "Products could not be loaded. Please refresh the page and try again.",
+    );
+  }
+}
+
+searchInput.addEventListener("input", renderCatalog);
+loadProducts();

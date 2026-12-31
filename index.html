@@ -9,7 +9,7 @@
       content="Discover thoughtful finds for school, home, and every day at Morrow & Co."
     />
     <title>
-      Morrow &amp; Co. — A little of everything, thoughtfully chosen
+      Worthly &amp; Co. — A little of everything, thoughtfully chosen
     </title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,6 +19,7 @@
     />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
+    <script src="js/auth.js" defer></script>
   </head>
   <body>
     <div class="announcement">Thoughtful finds for every part of your day</div>
@@ -55,7 +56,7 @@
             Discover everyday essentials and lovely finds, carefully selected to
             bring a little more ease, joy, and comfort to your daily life.
           </p>
-          <a class="button button-light" href="#shop"
+          <a class="button button-light" href="./pages/store.html"
             >Explore the store <span>→</span></a
           >
         </div>
@@ -121,7 +122,7 @@
               <p class="eyebrow">A few of our collection</p>
               <h2>Quality products, chosen for you.</h2>
             </div>
-            <a class="underlined-link" href="./pages/shop.html"
+            <a class="underlined-link" href="./pages/store.html"
               >View all products <span>→</span></a
             >
           </div>
@@ -157,11 +158,124 @@
         Close
       </button>
       <p class="eyebrow">worthly &amp; Co.</p>
-      <h2 id="account-heading">Account access</h2>
-      <p>
-        Account access is coming soon. For now, you can browse products and add
-        items to your bag.
+      <h2 id="account-heading">Create your account</h2>
+      <p class="account-intro" id="account-intro">
+        Sign up to keep your account and future orders together.
       </p>
+      <p class="account-notice" id="account-notice" hidden></p>
+
+      <form class="account-form" id="signup-form" novalidate>
+        <label for="signup-name">Full name</label>
+        <input
+          id="signup-name"
+          name="name"
+          type="text"
+          autocomplete="name"
+          placeholder="Your name"
+          required
+        />
+        <small class="field-error" id="signup-name-error"></small>
+
+        <label for="signup-email">Email address</label>
+        <input
+          id="signup-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        />
+        <small class="field-error" id="signup-email-error"></small>
+
+        <label for="signup-password">Password</label>
+        <input
+          id="signup-password"
+          name="password"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          placeholder="At least 8 characters"
+          required
+        />
+        <small class="field-error" id="signup-password-error"></small>
+
+        <label for="signup-confirm-password">Confirm password</label>
+        <input
+          id="signup-confirm-password"
+          name="confirm-password"
+          type="password"
+          autocomplete="new-password"
+          minlength="8"
+          placeholder="Enter your password again"
+          required
+        />
+        <small class="field-error" id="signup-confirm-password-error"></small>
+
+        <button class="button button-blue account-submit" type="submit">
+          Create account
+        </button>
+        <p class="account-switch">
+          Already have an account?
+          <button type="button" data-switch-account="login">Log in</button>
+        </p>
+      </form>
+
+      <form class="account-form" id="login-form" hidden>
+        <label for="login-email">Email address</label>
+        <input
+          id="login-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        />
+
+        <label for="login-password">Password</label>
+        <input
+          id="login-password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Your password"
+          required
+        />
+        <button
+          class="account-forgot"
+          type="button"
+          data-switch-account="reset"
+        >
+          Forgot password?
+        </button>
+
+        <button class="button button-blue account-submit" type="submit">
+          Log in
+        </button>
+        <p class="account-switch">
+          New to Worthly &amp; Co.?
+          <button type="button" data-switch-account="signup">Sign up</button>
+        </p>
+      </form>
+
+      <form class="account-form" id="reset-form" hidden>
+        <label for="reset-email">Email address</label>
+        <input
+          id="reset-email"
+          name="email"
+          type="email"
+          autocomplete="email"
+          placeholder="you@example.com"
+          required
+        />
+
+        <button class="button button-blue account-submit" type="submit">
+          Send reset link
+        </button>
+        <p class="account-switch">
+          Remember your password?
+          <button type="button" data-switch-account="login">Log in</button>
+        </p>
+      </form>
     </dialog>
   </body>
 </html>

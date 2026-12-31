@@ -4,7 +4,6 @@ const captionElement = document.querySelector("#slide-caption");
 const categoryGrid = document.querySelector("#category-grid");
 const productGrid = document.querySelector("#product-grid");
 const bagCount = document.querySelector("#bag-count");
-const accountDialog = document.querySelector("#account-dialog");
 
 const nairaFormatter = new Intl.NumberFormat("en-NG", {
   style: "currency",
@@ -46,6 +45,7 @@ function renderSlides() {
     slide.className = `hero-slide${index === activeSlide ? " is-active" : ""}`;
     slide.src = image.src;
     slide.alt = image.alt;
+    image.loading = "lazy";
     slidesElement.append(slide);
 
     const dot = document.createElement("button");
@@ -85,8 +85,9 @@ async function renderProducts() {
 
     productGrid.innerHTML = featuredProducts
       .slice(0, 4)
-      .map(
-        (product) => `
+      .map((product) => {
+        product.image.loading = "lazy";
+        return `
     <article class="product-card">
       <div class="product-image-wrap">
         <img src="${product.image}" alt="${product.alt}">
@@ -99,8 +100,8 @@ async function renderProducts() {
         </div>
       </div>
     </article>
-  `,
-      )
+  `;
+      })
       .join("");
   } catch (error) {
     console.log(error);
@@ -113,16 +114,6 @@ document
 document
   .querySelector("#slide-next")
   .addEventListener("click", () => showSlide(activeSlide + 1));
-document.querySelectorAll("[data-account]").forEach((button) => {
-  button.addEventListener("click", () => {
-    document.querySelector("#account-heading").textContent =
-      button.dataset.account;
-    accountDialog.showModal();
-  });
-});
-document
-  .querySelector("#dialog-close")
-  .addEventListener("click", () => accountDialog.close());
 
 renderSlides();
 renderProducts();

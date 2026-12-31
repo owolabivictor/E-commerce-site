@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="Browse the Worthly & Co. store by category or search for something specific."
+    />
+    <title>Shop Worthly &amp; Co.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="../style/store.css" />
+    <script src="../js/store.js" defer></script>
+  </head>
+  <body class="store-page">
+    <header class="store-header">
+      <a class="store-wordmark" href="../index.html">worthly<span>&amp;</span>co.</a>
+      <a class="store-home-link" href="../index.html">Back to home</a>
+    </header>
+
+    <main class="store-main">
+      <section class="store-intro">
+        <p class="store-eyebrow">The Worthly collection</p>
+        <h1>Find what you need.</h1>
+        <p>Browse a little, search for something specific, and find a good fit.</p>
+      </section>
+
+      <section class="catalog-tools">
+        <label class="store-search-label" for="store-search">Search the store</label>
+        <input
+          id="store-search"
+          class="store-search"
+          type="search"
+          placeholder="Search products or categories"
+          autocomplete="off"
+        />
+        <nav class="category-nav" id="category-nav"></nav>
+      </section>
+
+      <p class="catalog-status" id="catalog-status"></p>
+      <p class="catalog-error" id="catalog-error" hidden></p>
+
+      <section class="catalog-section" id="products">
+        <div class="catalog-heading">
+          <div>
+            <p class="store-eyebrow" id="catalog-eyebrow">The complete collection</p>
+            <h2 id="catalog-heading">All</h2>
+          </div>
+          <span class="section-count" id="product-count"></span>
+        </div>
+        <div class="store-product-grid" id="product-grid"></div>
+        <p class="empty-results" id="empty-results" hidden>
+          No products match that search. Try another search.
+        </p>
+      </section>
+    </main>
+
+    <footer class="store-footer">
+      <a class="store-wordmark" href="../index.html">worthly<span>&amp;</span>co.</a>
+      <p>Good things for every day.</p>
+      <span>Bag <strong id="bag-count">0</strong></span>
+    </footer>
+  </body>
+</html>
