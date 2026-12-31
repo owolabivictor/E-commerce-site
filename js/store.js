@@ -9,6 +9,16 @@ const productCount = document.querySelector("#product-count");
 const catalogStatus = document.querySelector("#catalog-status");
 const catalogError = document.querySelector("#catalog-error");
 const emptyResults = document.querySelector("#empty-results");
+const productOverlay = document.querySelector("#product-overlay");
+const overlayImage = document.querySelector("#product-overlay-image");
+const overlayCategory = document.querySelector("#product-overlay-category");
+const overlayName = document.querySelector("#product-overlay-name");
+const overlayDescription = document.querySelector(
+  "#product-overlay-description",
+);
+const overlayPrice = document.querySelector("#product-overlay-price");
+const overlayAddButton = document.querySelector("#product-overlay-add");
+const overlayCloseButton = document.querySelector("#product-overlay-close");
 
 const priceFormatter = new Intl.NumberFormat("en-NG", {
   style: "currency",
@@ -18,6 +28,50 @@ const priceFormatter = new Intl.NumberFormat("en-NG", {
 let products = [];
 let categoryGroups = [];
 let activeCategory = "all";
+let selectedProduct;
+let overlayTimer;
+
+function addProductToCart(product, button) {
+  clearTimeout(button.resetTimer);
+
+  const added = addToCart(product);
+  updateCartBadge();
+
+  button.textContent = added ? "Added" : "Limit reached";
+  button.classList.toggle("is-added", added);
+
+  button.resetTimer = window.setTimeout(() => {
+    button.textContent = "Add to Cart";
+    button.classList.remove("is-added");
+  }, 1200);
+}
+
+function openProductDetails(product) {
+  clearTimeout(overlayTimer);
+  selectedProduct = product;
+  overlayImage.src = product.image;
+  overlayImage.alt = product.alt;
+  overlayCategory.textContent = product.category;
+  overlayName.textContent = product.name;
+  overlayDescription.textContent = product.alt;
+  overlayPrice.textContent = priceFormatter.format(Number(product.price));
+  clearTimeout(overlayAddButton.resetTimer);
+  overlayAddButton.textContent = "Add to Cart";
+  overlayAddButton.classList.remove("is-added");
+  productOverlay.hidden = false;
+  document.body.classList.add("product-overlay-open");
+  requestAnimationFrame(() => {
+    if (!productOverlay.hidden) productOverlay.classList.add("is-visible");
+  });
+}
+
+function closeProductDetails() {
+  productOverlay.classList.remove("is-visible");
+  document.body.classList.remove("product-overlay-open");
+  overlayTimer = window.setTimeout(() => {
+    productOverlay.hidden = true;
+  }, 250);
+}
 
 function showCatalogError(message) {
   catalogError.textContent = message;
@@ -95,6 +149,9 @@ function buildCategoryNavigation() {
 function createProductCard(product) {
   const card = document.createElement("article");
   card.className = "store-product-card";
+  card.addEventListener("click", (event) => {
+    if (!event.target.closest("button")) openProductDetails(product);
+  });
 
   const image = document.createElement("img");
   image.className = "store-product-image";
@@ -125,18 +182,7 @@ function createProductCard(product) {
   addButton.type = "button";
   addButton.textContent = "Add to Cart";
   addButton.addEventListener("click", () => {
-    clearTimeout(addButton.resetTimer);
-
-    const added = addToCart(product);
-    updateCartBadge();
-
-    addButton.textContent = added ? "Added" : "Limit reached";
-    addButton.classList.toggle("is-added", added);
-
-    addButton.resetTimer = window.setTimeout(() => {
-      addButton.textContent = "Add to Cart";
-      addButton.classList.remove("is-added");
-    }, 1200);
+    addProductToCart(product, addButton);
   });
 
   bottom.append(price, addButton);
@@ -144,6 +190,16 @@ function createProductCard(product) {
   card.append(image, details);
   return card;
 }
+
+overlayAddButton.addEventListener("click", () => {
+  addProductToCart(selectedProduct, overlayAddButton);
+});
+
+overlayCloseButton.addEventListener("click", closeProductDetails);
+
+productOverlay.addEventListener("click", (event) => {
+  if (event.target === productOverlay) closeProductDetails();
+});
 
 function matchesSearch(product, searchTerm) {
   const searchableText = [product.name, product.category, product.alt]

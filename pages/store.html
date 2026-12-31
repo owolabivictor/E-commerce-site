@@ -84,6 +84,46 @@
       </section>
     </main>
 
+    <div
+      class="product-overlay"
+      id="product-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="product-overlay-name"
+      hidden
+    >
+      <button
+        class="product-overlay-close"
+        id="product-overlay-close"
+        type="button"
+        aria-label="Close product details"
+      >
+        &times;
+      </button>
+      <div class="product-overlay-content">
+        <img class="product-overlay-image" id="product-overlay-image" alt="" />
+        <div class="product-overlay-details">
+          <p class="store-product-category" id="product-overlay-category"></p>
+          <h2 class="product-overlay-name" id="product-overlay-name"></h2>
+          <p
+            class="product-overlay-description"
+            id="product-overlay-description"
+          ></p>
+          <p
+            class="store-product-price product-overlay-price"
+            id="product-overlay-price"
+          ></p>
+          <button
+            class="store-add-button product-overlay-add"
+            id="product-overlay-add"
+            type="button"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
     <footer class="store-footer">
       <a class="store-wordmark" href="../index.html"
         >worthly<span>&amp;</span>co.</a

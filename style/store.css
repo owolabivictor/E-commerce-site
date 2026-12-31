@@ -191,6 +191,7 @@
   box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
   overflow: hidden;
   background: white;
+  cursor: pointer;
 }
 
 .store-product-image {
@@ -261,6 +262,95 @@
   border-color: #2c865d;
   color: #fff;
   background: #2c865d;
+}
+
+.product-overlay-open {
+  overflow: hidden;
+}
+
+.product-overlay[hidden] {
+  display: none;
+}
+
+.product-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 48px;
+  opacity: 0;
+  visibility: hidden;
+  background: #fff;
+  transition:
+    opacity 250ms ease,
+    visibility 250ms ease;
+}
+
+.product-overlay.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.product-overlay-content {
+  width: min(980px, 100%);
+  max-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+  align-items: center;
+  gap: 56px;
+  overflow-y: auto;
+}
+
+.product-overlay-image {
+  width: 100%;
+  max-height: min(76vh, 700px);
+  object-fit: contain;
+  background: #f2f6fb;
+}
+
+.product-overlay-details {
+  padding: 28px 0;
+}
+
+.product-overlay-name {
+  margin: 0 0 14px;
+  color: #182b43;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 500;
+}
+
+.product-overlay-description {
+  margin: 0 0 24px;
+  color: #68798d;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.product-overlay-price {
+  margin: 0 0 20px;
+  font-size: 16px;
+}
+
+.product-overlay-add {
+  min-height: 44px;
+  min-width: 180px;
+}
+
+.product-overlay-close {
+  position: absolute;
+  top: 22px;
+  right: 28px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #dce5ee;
+  border-radius: 50%;
+  color: #182b43;
+  background: #fff;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 .empty-results {
@@ -347,6 +437,33 @@
   .store-product-bottom {
     align-items: stretch;
     flex-direction: column;
+  }
+
+  .product-overlay {
+    padding: 76px 24px 24px;
+  }
+
+  .product-overlay-content {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-content: start;
+  }
+
+  .product-overlay-image {
+    max-height: 42vh;
+  }
+
+  .product-overlay-details {
+    padding: 0;
+  }
+
+  .product-overlay-name {
+    font-size: 30px;
+  }
+
+  .product-overlay-close {
+    top: 16px;
+    right: 16px;
   }
 
   .store-add-button {
