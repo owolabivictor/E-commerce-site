@@ -4,6 +4,8 @@
 }
 
 .store-header {
+  position: sticky;
+  top: 0;
   min-height: 78px;
   padding: 0 7%;
   display: flex;
@@ -186,6 +188,7 @@
 
 .store-product-card {
   min-width: 0;
+  box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
   overflow: hidden;
   background: white;
 }

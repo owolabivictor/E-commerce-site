@@ -1,3 +1,5 @@
+import { addToCart, updateCartBadge } from "./cart.js";
+
 const searchInput = document.querySelector("#store-search");
 const categoryNav = document.querySelector("#category-nav");
 const productGrid = document.querySelector("#product-grid");
@@ -7,7 +9,6 @@ const productCount = document.querySelector("#product-count");
 const catalogStatus = document.querySelector("#catalog-status");
 const catalogError = document.querySelector("#catalog-error");
 const emptyResults = document.querySelector("#empty-results");
-const bagCountElement = document.querySelector("#bag-count");
 
 const priceFormatter = new Intl.NumberFormat("en-NG", {
   style: "currency",
@@ -16,7 +17,6 @@ const priceFormatter = new Intl.NumberFormat("en-NG", {
 
 let products = [];
 let categoryGroups = [];
-let bagCount = 0;
 let activeCategory = "all";
 
 function showCatalogError(message) {
@@ -125,11 +125,15 @@ function createProductCard(product) {
   addButton.type = "button";
   addButton.textContent = "Add to Cart";
   addButton.addEventListener("click", () => {
-    bagCount += 1;
-    bagCountElement.textContent = bagCount;
-    addButton.textContent = "Added";
-    addButton.classList.add("is-added");
-    window.setTimeout(() => {
+    clearTimeout(addButton.resetTimer);
+
+    const added = addToCart(product);
+    updateCartBadge();
+
+    addButton.textContent = added ? "Added" : "Limit reached";
+    addButton.classList.toggle("is-added", added);
+
+    addButton.resetTimer = window.setTimeout(() => {
       addButton.textContent = "Add to Cart";
       addButton.classList.remove("is-added");
     }, 1200);
@@ -200,3 +204,4 @@ async function loadProducts() {
 
 searchInput.addEventListener("input", renderCatalog);
 loadProducts();
+updateCartBadge();

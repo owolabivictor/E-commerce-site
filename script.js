@@ -1,9 +1,9 @@
+import { updateCartBadge } from "./js/cart.js";
+
 const slidesElement = document.querySelector("#hero-slides");
 const dotsElement = document.querySelector("#slider-dots");
 const captionElement = document.querySelector("#slide-caption");
-const categoryGrid = document.querySelector("#category-grid");
 const productGrid = document.querySelector("#product-grid");
-const bagCount = document.querySelector("#bag-count");
 
 const nairaFormatter = new Intl.NumberFormat("en-NG", {
   style: "currency",
@@ -86,11 +86,10 @@ async function renderProducts() {
     productGrid.innerHTML = featuredProducts
       .slice(0, 4)
       .map((product) => {
-        product.image.loading = "lazy";
         return `
     <article class="product-card">
       <div class="product-image-wrap">
-        <img src="${product.image}" alt="${product.alt}">
+        <img loading="lazy" src="${product.image}" alt="${product.alt}">
       </div>
       <div class="product-details">
         <div>
@@ -118,4 +117,5 @@ document
 renderSlides();
 renderProducts();
 startSlideTimer();
+updateCartBadge();
 document.querySelector("#year").textContent = new Date().getFullYear();

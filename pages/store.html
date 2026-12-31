@@ -15,25 +15,45 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
       rel="stylesheet"
     />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+      integrity="sha512-QeR2VH+lsBE5LSAe1Q5EnTBbe7XTBubt8dG93Y7gidSgdMCr8nVqKcfKAMyN96SV8KDbZVTDXChatu5G2KQGzg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
     <link rel="stylesheet" href="../styles.css" />
     <link rel="stylesheet" href="../style/store.css" />
-    <script src="../js/store.js" defer></script>
+    <script type="module" src="../js/store.js" defer></script>
   </head>
   <body class="store-page">
     <header class="store-header">
-      <a class="store-wordmark" href="../index.html">worthly<span>&amp;</span>co.</a>
-      <a class="store-home-link" href="../index.html">Back to home</a>
+      <a class="store-wordmark" href="../index.html"
+        >worthly<span>&amp;</span>co.</a
+      >
+      <div class="store-header-actions">
+        <a class="store-home-link" href="../index.html">Back to home</a>
+        <a class="cart-link" href="cart.html">
+          <i class="fa-solid fa-cart-shopping cart-icon"></i>
+          <span class="cart-count" id="cart-count">0</span>
+        </a>
+      </div>
     </header>
 
     <main class="store-main">
       <section class="store-intro">
         <p class="store-eyebrow">The Worthly collection</p>
         <h1>Find what you need.</h1>
-        <p>Browse a little, search for something specific, and find a good fit.</p>
+        <p>
+          Browse a little, search for something specific, and find a good fit.
+        </p>
       </section>
 
       <section class="catalog-tools">
-        <label class="store-search-label" for="store-search">Search the store</label>
+        <label class="store-search-label" for="store-search"
+          >Search the store</label
+        >
         <input
           id="store-search"
           class="store-search"
@@ -50,7 +70,9 @@
       <section class="catalog-section" id="products">
         <div class="catalog-heading">
           <div>
-            <p class="store-eyebrow" id="catalog-eyebrow">The complete collection</p>
+            <p class="store-eyebrow" id="catalog-eyebrow">
+              The complete collection
+            </p>
             <h2 id="catalog-heading">All</h2>
           </div>
           <span class="section-count" id="product-count"></span>
@@ -63,9 +85,10 @@
     </main>
 
     <footer class="store-footer">
-      <a class="store-wordmark" href="../index.html">worthly<span>&amp;</span>co.</a>
+      <a class="store-wordmark" href="../index.html"
+        >worthly<span>&amp;</span>co.</a
+      >
       <p>Good things for every day.</p>
-      <span>Bag <strong id="bag-count">0</strong></span>
     </footer>
   </body>
 </html>
