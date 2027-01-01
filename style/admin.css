@@ -1,0 +1,38 @@
+.admin-login-page {
+  min-height: 100vh;
+  padding: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--soft-blue);
+}
+
+.admin-login-card {
+  width: min(420px, 100%);
+  padding: 40px;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 20px 60px rgb(24 43 67 / 10%);
+}
+
+.admin-login-card .wordmark {
+  display: inline-block;
+  margin-bottom: 26px;
+}
+
+.admin-login-card h1 {
+  margin-bottom: 22px;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.admin-notice {
+  margin: 0 0 16px;
+  padding: 11px 12px;
+  border-left: 3px solid #b42318;
+  color: #b42318;
+  background: #fef3f2;
+  font-size: 12px;
+  line-height: 1.5;
+}
